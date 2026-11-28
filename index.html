@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D.LOVE AI STUDIO BUILDER</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #0a0a1a; color: white; text-align: center; }
+  header { padding: 50px 20px; background: linear-gradient(135deg, #7c3aed, #db2777, #f59e0b); }
+  h1 { font-size: 32px; margin: 0; }
+  p.tagline { font-size: 18px; letter-spacing: 2px; font-weight: bold; }
+  input { width: 90%; padding: 15px; border-radius: 10px; border: none; font-size: 16px; margin-top: 10px; }
+  button { background: #db2777; color: white; border: none; padding: 15px 25px; border-radius: 10px; font-size: 16px; margin-top: 15px; width: 95%; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px; }
+  .card { background: white; color: black; padding: 15px; border-radius: 12px; font-weight: bold; }
+  .box { background: #1a1a2e; margin: 20px; padding: 20px; border-radius: 15px; text-align: left; }
+  footer { padding: 20px; color: #aaa; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>D.LOVE AI STUDIO BUILDER</h1>
+  <p class="tagline">CREATE ANYTHING. BUILD EVERYTHING.</p>
+  <p>Describe what you want in ordinary language, and AI will help you build it.</p>
+  <input id="prompt" type="text" placeholder="Describe what you want to build... e.g. Make me a game">
+  <br>
+  <button onclick="build()">✨ BUILD WITH AI</button>
+  <p id="result"></p>
+</header>
+<div class="features">
+  <div class="card">📱 AI App Builder</div>
+  <div class="card">🌐 AI Website Builder</div>
+  <div class="card">🎮 AI Game Builder</div>
+  <div class="card">🤖 AI Assistant Builder</div>
+  <div class="card">🎨 AI Image Generator</div>
+  <div class="card">🎬 AI Video Creator</div>
+  <div class="card">💻 Built-in Code Editor</div>
+  <div class="card">👀 Live Preview</div>
+  <div class="card">📁 Project Management</div>
+  <div class="card">🚀 Export & Publish</div>
+</div>
+<div class="box">
+  <h2>How It Works</h2>
+  <p>1. Type what you want in plain words</p>
+  <p>2. Choose App, Website, Game or Assistant</p>
+  <p>3. AI creates it for you</p>
+  <p>4. Preview, Edit, Export and Publish</p>
+</div>
+<footer>© 2026 D.LOVE AI STUDIO BUILDER</footer>
+<script>
+function build() {
+  let text = document.getElementById('prompt').value;
+  let result = document.getElementById('result');
+  if (text === "") {
+    result.innerText = "Please type what you want to build first.";
+  } else {
+    result.innerText = "Great idea! ✨ AI is building: " + text;
+  }
+}
+</script>
+</body>
+  </html>
