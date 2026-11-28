@@ -3,60 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D.LOVE AI STUDIO BUILDER</title>
+<title>D.LOVE AI STUDIO BUILDER — Create Anything. Build Everything.</title>
+<meta name="description" content="D.LOVE AI STUDIO BUILDER - Build Apps, Websites, Games, Assistants, Images & Videos with AI.">
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #0a0a1a; color: white; text-align: center; }
-  header { padding: 50px 20px; background: linear-gradient(135deg, #7c3aed, #db2777, #f59e0b); }
-  h1 { font-size: 32px; margin: 0; }
-  p.tagline { font-size: 18px; letter-spacing: 2px; font-weight: bold; }
-  input { width: 90%; padding: 15px; border-radius: 10px; border: none; font-size: 16px; margin-top: 10px; }
-  button { background: #db2777; color: white; border: none; padding: 15px 25px; border-radius: 10px; font-size: 16px; margin-top: 15px; width: 95%; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px; }
-  .card { background: white; color: black; padding: 15px; border-radius: 12px; font-weight: bold; }
-  .box { background: #1a1a2e; margin: 20px; padding: 20px; border-radius: 15px; text-align: left; }
-  footer { padding: 20px; color: #aaa; font-size: 14px; }
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:#070714;color:white}
+nav{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#0d0d22;position:sticky;top:0}
+.logo{font-weight:900;font-size:20px} .logo span{color:#f59e0b}
+nav a{color:white;text-decoration:none;font-size:14px;margin-left:12px}
+.hero{padding:60px 20px 40px;text-align:center;background:radial-gradient(circle at top,#7c3aed 0%,#db2777 45%,#070714 85%)}
+.hero h1{font-size:36px;line-height:1.1;margin:0} .hero h1 span{color:#fde68a}
+.hero p{color:#e5e7eb;font-size:17px;max-width:600px;margin:15px auto}
+.search{max-width:600px;margin:25px auto;background:white;border-radius:50px;padding:6px;display:flex}
+.search input{flex:1;border:none;outline:none;padding:12px 15px;font-size:16px;border-radius:50px}
+.search button{background:#db2777;color:white;border:none;padding:12px 22px;border-radius:50px;font-weight:bold}
+.section{padding:30px 20px;max-width:900px;margin:auto}
+.section h2{text-align:center;font-size:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#15152e;border:1px solid #2a2a4a;padding:20px;border-radius:18px;text-decoration:none;color:white;display:block}
+.card b{font-size:17px} .card p{color:#a5b4fc;font-size:14px;margin:8px 0 0}
+.card:hover{border-color:#db2777;transform:translateY(-2px)}
+.how{background:#15152e;margin:20px;border-radius:18px;padding:22px}
+.how p{font-size:16px}
+.cta{text-align:center;padding:20px}
+.cta a{background:#f59e0b;color:black;padding:14px 28px;border-radius:50px;text-decoration:none;font-weight:900;display:inline-block}
+footer{text-align:center;padding:25px;color:#9ca3af;font-size:13px;border-top:1px solid #222}
+@media(max-width:500px){.hero h1{font-size:28px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <h1>D.LOVE AI STUDIO BUILDER</h1>
-  <p class="tagline">CREATE ANYTHING. BUILD EVERYTHING.</p>
-  <p>Describe what you want in ordinary language, and AI will help you build it.</p>
-  <input id="prompt" type="text" placeholder="Describe what you want to build... e.g. Make me a game">
-  <br>
-  <button onclick="build()">✨ BUILD WITH AI</button>
-  <p id="result"></p>
-</header>
-<div class="features">
-  <div class="card">📱 AI App Builder</div>
-  <div class="card">🌐 AI Website Builder</div>
-  <div class="card">🎮 AI Game Builder</div>
-  <div class="card">🤖 AI Assistant Builder</div>
-  <div class="card">🎨 AI Image Generator</div>
-  <div class="card">🎬 AI Video Creator</div>
-  <div class="card">💻 Built-in Code Editor</div>
-  <div class="card">👀 Live Preview</div>
-  <div class="card">📁 Project Management</div>
-  <div class="card">🚀 Export & Publish</div>
+<nav><div class="logo">D.LOVE <span>AI STUDIO</span></div><div><a href="index.html">Home</a><a href="app-builder.html">Builders</a></div></nav>
+<div class="hero">
+<h1>CREATE ANYTHING.<br><span>BUILD EVERYTHING.</span></h1>
+<p>Your own AI Studio like Google AI Studio. Describe what you want in ordinary language, and AI will help you build Apps, Websites, Games, Assistants, Images & Videos.</p>
+<div class="search"><input id="q" placeholder="What do you want to build today?"><button onclick="go()">Build ✨</button></div>
+<p id="msg" style="font-weight:bold;color:#fde68a"></p>
 </div>
-<div class="box">
-  <h2>How It Works</h2>
-  <p>1. Type what you want in plain words</p>
-  <p>2. Choose App, Website, Game or Assistant</p>
-  <p>3. AI creates it for you</p>
-  <p>4. Preview, Edit, Export and Publish</p>
+<div class="section">
+<h2>Choose Your Builder</h2>
+<div class="grid">
+<a class="card" href="app-builder.html"><b>📱 AI App Builder</b><p>Todo, Calculator, Notes & more</p></a>
+<a class="card" href="website-builder.html"><b>🌐 AI Website Builder</b><p>Business, Shop, Church, School</p></a>
+<a class="card" href="game-builder.html"><b>🎮 AI Game Builder</b><p>Play Coin Catcher Game</p></a>
+<a class="card" href="assistant-builder.html"><b>🤖 AI Assistant Builder</b><p>Teacher, Business, Pastor, Friend</p></a>
+<a class="card" href="image-generator.html"><b>🎨 AI Image Generator</b><p>Create art from words</p></a>
+<a class="card" href="video-creator.html"><b>🎬 AI Video Creator</b><p>Scripts & video ideas</p></a>
 </div>
-<footer>© 2026 D.LOVE AI STUDIO BUILDER</footer>
+</div>
+<div class="section"><div class="how"><h2>How It Works</h2><p>1️⃣ Tap any builder above</p><p>2️⃣ Type what you want in plain words</p><p>3️⃣ AI builds it instantly</p><p>4️⃣ Preview, Share & Publish</p></div></div>
+<div class="cta"><a href="app-builder.html">Start Building Now →</a></div>
+<footer>© 2026 D.LOVE AI STUDIO BUILDER • Built with ❤️ in Nigeria • Free & Open for Everyone</footer>
 <script>
-function build() {
-  let text = document.getElementById('prompt').value;
-  let result = document.getElementById('result');
-  if (text === "") {
-    result.innerText = "Please type what you want to build first.";
-  } else {
-    result.innerText = "Great idea! ✨ AI is building: " + text;
-  }
-}
+function go(){let v=document.getElementById('q').value.toLowerCase();let m=document.getElementById('msg');if(!v){m.innerText='Please type what you want to build first!';return;}if(v.includes('game')) location.href='game-builder.html';else if(v.includes('website')||v.includes('business')||v.includes('shop')) location.href='website-builder.html';else if(v.includes('image')||v.includes('picture')||v.includes('art')) location.href='image-generator.html';else if(v.includes('video')) location.href='video-creator.html';else if(v.includes('assistant')||v.includes('teacher')||v.includes('chat')) location.href='assistant-builder.html';else location.href='app-builder.html';}
 </script>
 </body>
-  </html>
+</html>
