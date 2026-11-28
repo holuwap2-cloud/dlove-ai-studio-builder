@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Creator - D.LOVE</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a0a1a;color:white;text-align:center}
+header{padding:30px;background:linear-gradient(135deg,#ef4444,#7c3aed)}
+a{color:#f59e0b;text-decoration:none;font-weight:bold}
+input,select{width:90%;padding:15px;border-radius:10px;border:none;font-size:16px;margin:5px}
+button{background:#db2777;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;margin:10px;width:95%}
+#studio{background:white;color:black;margin:20px;padding:20px;border-radius:15px;min-height:250px}
+#screen{font-size:100px}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">← Back to Studio</a>
+<h1>🎬 AI VIDEO CREATOR</h1>
+<p>Type your video idea, AI will create your video script + scene!</p>
+</header>
+<br>
+<input id="idea" placeholder="e.g. My business, My song, Funny video...">
+<select id="style">
+<option value="funny">😂 Funny Video</option>
+<option value="business">💼 Business Promo</option>
+<option value="music">🎵 Music Video</option>
+<option value="story">📖 Story Video</option>
+</select>
+<br>
+<button onclick="makeVideo()">✨ CREATE MY VIDEO</button>
+<div id="studio"><p>Your video will appear here...</p></div>
+<script>
+function makeVideo(){
+  let idea=document.getElementById('idea').value || 'My Amazing Video';
+  let style=document.getElementById('style').value;
+  let emoji='🎬'; let script='Hello everyone! Welcome to '+idea+'. Stay tuned!';
+  if(style=='funny'){emoji='😂🎬'; script='Scene 1: Funny intro... Scene 2: Big laugh... Scene 3: Like and Subscribe! This video is about: '+idea;}
+  if(style=='business'){emoji='💼🎬'; script='Scene 1: Welcome to '+idea+' Scene 2: We give best quality. Scene 3: Call us now!';}
+  if(style=='music'){emoji='🎵🎬'; script='🎵 Music starts... Verse 1: '+idea+' Chorus: We shine bright! 🎵';}
+  if(style=='story'){emoji='📖🎬'; script='Once upon a time... There was '+idea+'. And they lived happily ever after. The End.';}
+  document.getElementById('studio').innerHTML='<div id="screen">'+emoji+'</div><h2>'+idea+'</h2><p><b>Your Video Script:</b><br>'+script+'</p><p>✅ Script ready! Record this with your phone camera to make real video.</p>';
+}
+</script>
+</body>
+</html>
