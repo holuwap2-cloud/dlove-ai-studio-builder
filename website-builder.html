@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Website Builder - D.LOVE</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a0a1a;color:white;text-align:center}
+header{padding:30px;background:linear-gradient(135deg,#06b6d4,#7c3aed)}
+a{color:#f59e0b;text-decoration:none;font-weight:bold}
+input,select{width:90%;padding:15px;border-radius:10px;border:none;font-size:16px;margin:5px}
+button{background:#db2777;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;margin-top:10px;width:95%}
+#preview{background:white;color:black;margin:20px;padding:20px;border-radius:15px;text-align:left;min-height:250px}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">← Back to Studio</a>
+<h1>🌐 AI WEBSITE BUILDER</h1>
+<p>Type your business name, AI will build your website!</p>
+</header>
+<br>
+<input id="name" placeholder="Your business name... e.g. Mama Put Restaurant">
+<select id="type">
+<option value="restaurant">🍔 Restaurant</option>
+<option value="shop">🛍️ Shop / Store</option>
+<option value="church">⛪ Church</option>
+<option value="school">🏫 School</option>
+<option value="portfolio">👤 My Portfolio</option>
+</select>
+<br>
+<button onclick="buildSite()">✨ BUILD MY WEBSITE</button>
+<div id="preview"><p>Your website preview will appear here...</p></div>
+<script>
+function buildSite(){
+  let n=document.getElementById('name').value || 'My Business';
+  let t=document.getElementById('type').value;
+  let emoji='🏪'; let desc='Welcome to '+n+' - We give you the best quality and service.';
+  if(t=='restaurant'){emoji='🍔'; desc='Delicious food, fast delivery. Come and taste the best at '+n;}
+  if(t=='shop'){emoji='🛍️'; desc='Shop the best products at affordable prices at '+n;}
+  if(t=='church'){emoji='⛪'; desc='Join us for worship, prayer and fellowship at '+n;}
+  if(t=='school'){emoji='🏫'; desc='Quality education for your children at '+n;}
+  if(t=='portfolio'){emoji='👤'; desc='Hello! I am '+n+' - Welcome to my portfolio.';}
+  document.getElementById('preview').innerHTML='<h1>'+emoji+' '+n+'</h1><p>'+desc+'</p><button style="background:#7c3aed;color:white;border:none;padding:10px 20px;border-radius:8px">Contact Us</button> <button style="background:#f59e0b;border:none;padding:10px 20px;border-radius:8px">Learn More</button><hr><p>📍 Lagos, Nigeria | 📞 0800-000-0000 | 📧 hello@'+n.replaceAll(' ','').toLowerCase()+'.com</p><p>✅ Your website is ready! Copy this idea and use it.</p>';
+}
+</script>
+</body>
+</html>
