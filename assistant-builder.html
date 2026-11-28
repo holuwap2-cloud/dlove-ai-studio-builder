@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant Builder - D.LOVE</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a0a1a;color:white;text-align:center}
+header{padding:30px;background:linear-gradient(135deg,#10b981,#7c3aed)}
+a{color:#f59e0b;text-decoration:none;font-weight:bold}
+select,input{width:90%;padding:15px;border-radius:10px;border:none;font-size:16px;margin:5px}
+button{background:#db2777;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;margin-top:10px;width:95%}
+#chat{background:white;color:black;margin:20px;padding:15px;border-radius:15px;text-align:left;min-height:250px}
+.msg{padding:10px;margin:5px;border-radius:10px}
+.user{background:#dbeafe;text-align:right}
+.ai{background:#dcfce7}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">← Back to Studio</a>
+<h1>🤖 AI ASSISTANT BUILDER</h1>
+<p>Build your own AI Assistant!</p>
+</header>
+<br>
+<select id="personality">
+<option value="teacher">👩‍🏫 Teacher Assistant</option>
+<option value="business">💼 Business Assistant</option>
+<option value="pastor">⛪ Pastor Assistant</option>
+<option value="friend">😊 Friendly Assistant</option>
+<option value="doctor">🩺 Health Helper</option>
+</select>
+<br>
+<button onclick="createAssistant()">✨ CREATE MY ASSISTANT</button>
+<div id="chat"><p>Your assistant will appear here...</p></div>
+<input id="q" placeholder="Ask your assistant anything...">
+<button onclick="ask()">Send 💬</button>
+<script>
+let mode='teacher';
+function createAssistant(){
+  mode=document.getElementById('personality').value;
+  document.getElementById('chat').innerHTML='<div class="msg ai">Hello! I am your '+mode+' assistant. Ask me anything! ✨</div>';
+}
+function ask(){
+  let q=document.getElementById('q').value.toLowerCase();
+  let chat=document.getElementById('chat');
+  if(!q) return;
+  chat.innerHTML+='<div class="msg user">'+document.getElementById('q').value+'</div>';
+  let ans='Great question! As your '+mode+' assistant, I will help you with that. Tell me more.';
+  if(q.includes('hello')||q.includes('hi')) ans='Hello! 😊 How can I help you today?';
+  if(q.includes('money')||q.includes('business')) ans='For business: Start small, save money, find customers first, then grow. You can do it! 💪';
+  if(q.includes('pray')||q.includes('god')) ans='God bless you! 🙏 Stay strong, keep faith, and keep working hard.';
+  if(q.includes('study')||q.includes('learn')) ans='To learn fast: Read small every day, practice, and ask questions. You are smart!';
+  if(q.includes('love')) ans='Love is beautiful ❤️ Be kind, be honest, and love yourself first.';
+  chat.innerHTML+='<div class="msg ai">'+ans+'</div>';
+  document.getElementById('q').value='';
+}
+</script>
+</body>
+</html>
