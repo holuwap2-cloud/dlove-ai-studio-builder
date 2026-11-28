@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI App Builder - D.LOVE</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a0a1a;color:white;text-align:center}
+header{padding:30px;background:linear-gradient(135deg,#7c3aed,#db2777)}
+a{color:#f59e0b;text-decoration:none;font-weight:bold}
+textarea{width:90%;height:100px;border-radius:10px;padding:15px;font-size:16px}
+button{background:#db2777;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;margin-top:10px;width:95%}
+#output{background:white;color:black;margin:20px;padding:20px;border-radius:15px;text-align:left;min-height:200px}
+.todo{display:flex;justify-content:space-between;background:#eee;padding:10px;margin:5px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">← Back to Studio</a>
+<h1>📱 AI APP BUILDER</h1>
+<p>Describe your app, AI will build it!</p>
+</header>
+<br>
+<textarea id="prompt" placeholder="e.g. Make me a Todo App, Make me a Calculator, Make me a Note App"></textarea>
+<br>
+<button onclick="buildApp()">✨ BUILD MY APP</button>
+<div id="output"><p>Your app will appear here...</p></div>
+<script>
+function buildApp(){
+  let t=document.getElementById('prompt').value.toLowerCase();
+  let out=document.getElementById('output');
+  if(t.includes('todo')||t.includes('to do')){
+    out.innerHTML='<h2>✅ Your Todo App is Ready!</h2><input id="task" placeholder="Type task..."><button onclick="add()">Add</button><div id="list"></div>';
+  } else if(t.includes('calc')){
+    out.innerHTML='<h2>✅ Your Calculator is Ready!</h2><input id="a" type="number" placeholder="First number"> <input id="b" type="number" placeholder="Second number"><br><br><button onclick="calc()">Calculate +</button><h3 id="res"></h3>';
+  } else if(t.includes('note')){
+    out.innerHTML='<h2>✅ Your Note App is Ready!</h2><textarea id="note" placeholder="Write your note..."></textarea><br><button onclick="saveNote()">Save Note</button><p id="saved"></p>';
+  } else {
+    out.innerHTML='<h2>✨ AI is building: '+document.getElementById('prompt').value+'</h2><p>Try: "Make me a Todo App" or "Make me a Calculator" or "Make me a Note App"</p><p>More apps coming soon!</p>';
+  }
+}
+function add(){let v=document.getElementById('task').value;if(!v)return;let d=document.createElement('div');d.className='todo';d.innerHTML='<span>'+v+'</span><span onclick="this.parentElement.remove()">❌</span>';document.getElementById('list').appendChild(d);document.getElementById('task').value='';}
+function calc(){let a=+document.getElementById('a').value;let b=+document.getElementById('b').value;document.getElementById('res').innerText='Result: '+(a+b);}
+function saveNote(){document.getElementById('saved').innerText='✅ Note Saved: '+document.getElementById('note').value;}
+</script>
+</body>
+  </html>
