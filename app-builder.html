@@ -3,45 +3,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI App Builder - D.LOVE</title>
+<title>D.LOVE AI App Builder</title>
+
 <style>
-body{font-family:Arial;margin:0;background:#0a0a1a;color:white;text-align:center}
-header{padding:30px;background:linear-gradient(135deg,#7c3aed,#db2777)}
-a{color:#f59e0b;text-decoration:none;font-weight:bold}
-textarea{width:90%;height:100px;border-radius:10px;padding:15px;font-size:16px}
-button{background:#db2777;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;margin-top:10px;width:95%}
-#output{background:white;color:black;margin:20px;padding:20px;border-radius:15px;text-align:left;min-height:200px}
-.todo{display:flex;justify-content:space-between;background:#eee;padding:10px;margin:5px;border-radius:8px}
+* {
+box-sizing:border-box;
+}
+
+body {
+margin:0;
+font-family:Arial,sans-serif;
+background:#080817;
+color:white;
+}
+
+header {
+padding:25px 15px;
+text-align:center;
+background:linear-gradient(135deg,#7c3aed,#db2777);
+}
+
+header a {
+color:#ffe66d;
+text-decoration:none;
+font-weight:bold;
+}
+
+header h1 {
+font-size:28px;
+}
+
+.container {
+max-width:850px;
+margin:auto;
+padding:18px;
+}
+
+textarea {
+width:100%;
+padding:15px;
+border-radius:12px;
+border:none;
+font-size:16px;
+min-height:120px;
+margin:12px 0;
+}
+
+button {
+padding:13px;
+border:none;
+border-radius:10px;
+background:#db2777;
+color:white;
+font-size:15px;
+font-weight:bold;
+margin:5px 2px;
+cursor:pointer;
+}
+
+button:active {
+opacity:.7;
+}
+
+.secondary {
+background:#3730a3;
+}
+
+.panel {
+background:#17172d;
+padding:17px;
+border-radius:15px;
+margin-top:18px;
+}
+
+iframe {
+width:100%;
+height:430px;
+background:white;
+border:0;
+border-radius:12px;
+margin-top:12px;
+}
+
+#code {
+min-height:250px;
+font-family:monospace;
+font-size:13px;
+background:#111827;
+color:#a7f3d0;
+}
+
+#status {
+color:#facc15;
+margin:12px 0;
+}
+
+footer {
+text-align:center;
+padding:25px;
+color:#aaa;
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <a href="index.html">← Back to Studio</a>
 <h1>📱 AI APP BUILDER</h1>
-<p>Describe your app, AI will build it!</p>
+<p>Turn your ideas into working applications.</p>
 </header>
-<br>
-<textarea id="prompt" placeholder="e.g. Make me a Todo App, Make me a Calculator, Make me a Note App"></textarea>
-<br>
+
+<div class="container">
+
+<div class="panel">
+
+<h2>What do you want to build?</h2>
+
+<textarea id="prompt"
+placeholder="Example: Make me a To-Do App, Calculator, Notes App or Shopping App"></textarea>
+
 <button onclick="buildApp()">✨ BUILD MY APP</button>
-<div id="output"><p>Your app will appear here...</p></div>
+
+<p id="status">Ready to build your application.</p>
+
+</div>
+
+<div class="panel">
+
+<h2>👁️ Live Application Preview</h2>
+
+<iframe id="preview" sandbox="allow-scripts allow-same-origin"></iframe>
+
+</div>
+
+<div class="panel">
+
+<h2>💻 Generated Application Code</h2>
+
+<textarea id="code" placeholder="Your generated code will appear here..."></textarea>
+
+<button onclick="updatePreview()">▶ UPDATE PREVIEW</button>
+
+<button class="secondary" onclick="copyCode()">📋 COPY CODE</button>
+
+<button class="secondary" onclick="downloadApp()">📥 DOWNLOAD APP</button>
+
+</div>
+
+</div>
+
+<footer>
+D.LOVE AI STUDIO BUILDER<br>
+CREATE ANYTHING. BUILD EVERYTHING.
+</footer>
+
 <script>
-function buildApp(){
-  let t=document.getElementById('prompt').value.toLowerCase();
-  let out=document.getElementById('output');
-  if(t.includes('todo')||t.includes('to do')){
-    out.innerHTML='<h2>✅ Your Todo App is Ready!</h2><input id="task" placeholder="Type task..."><button onclick="add()">Add</button><div id="list"></div>';
-  } else if(t.includes('calc')){
-    out.innerHTML='<h2>✅ Your Calculator is Ready!</h2><input id="a" type="number" placeholder="First number"> <input id="b" type="number" placeholder="Second number"><br><br><button onclick="calc()">Calculate +</button><h3 id="res"></h3>';
-  } else if(t.includes('note')){
-    out.innerHTML='<h2>✅ Your Note App is Ready!</h2><textarea id="note" placeholder="Write your note..."></textarea><br><button onclick="saveNote()">Save Note</button><p id="saved"></p>';
-  } else {
-    out.innerHTML='<h2>✨ AI is building: '+document.getElementById('prompt').value+'</h2><p>Try: "Make me a Todo App" or "Make me a Calculator" or "Make me a Note App"</p><p>More apps coming soon!</p>';
-  }
+
+function buildApp() {
+
+let prompt = document.getElementById("prompt").value.trim();
+
+if(!prompt) {
+alert("Please describe the application you want to build.");
+return;
 }
-function add(){let v=document.getElementById('task').value;if(!v)return;let d=document.createElement('div');d.className='todo';d.innerHTML='<span>'+v+'</span><span onclick="this.parentElement.remove()">❌</span>';document.getElementById('list').appendChild(d);document.getElementById('task').value='';}
-function calc(){let a=+document.getElementById('a').value;let b=+document.getElementById('b').value;document.getElementById('res').innerText='Result: '+(a+b);}
-function saveNote(){document.getElementById('saved').innerText='✅ Note Saved: '+document.getElementById('note').value;}
+
+let p = prompt.toLowerCase();
+let html = "";
+
+document.getElementById("status").innerText =
+"✨ Building your application...";
+
+if(p.includes("todo") || p.includes("to-do") || p.includes("task")) {
+
+html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:Arial;background:#f3e8ff;padding:20px}
+.app{max-width:450px;margin:auto;background:white;padding:20px;border-radius:15px}
+h1{color:#7c3aed;text-align:center}
+input{padding:12px;width:65%;border:1px solid #ccc;border-radius:7px}
+button{padding:12px;background:#7c3aed;color:white;border:0;border-radius:7px}
+li{padding:12px;background:#eee;margin:8px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>My To-Do App</h1>
+<input id="task" placeholder="Enter a task">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+</div>
+<script>
+function addTask(){
+let input=document.getElementById('task');
+if(!input.value.trim())return;
+let li=document.createElement('li');
+li.textContent=input.value+' ';
+let done=document.createElement('button');
+done.textContent='Complete';
+done.onclick=function(){
+li.style.textDecoration='line-through';
+};
+let del=document.createElement('button');
+del.textContent='Delete';
+del.onclick=function(){li.remove()};
+li.appendChild(done);
+li.appendChild(del);
+document.getElementById('list').appendChild(li);
+input.value='';
+}
+<\/script>
+</body>
+</html>`;
+
+} else if(p.includes("calculator") || p.includes("calculate")) {
+
+html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:Arial;background:#ede9fe;padding:20px}
+.app{max-width:350px;margin:30px auto;background:white;padding:20px;border-radius:15px}
+input{width:100%;padding:15px;font-size:25px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+button{padding:20px 5px;border:0;border-radius:8px;background:#7c3aed;color:white;font-size:18px}
+</style>
+</head>
+<body>
+<div class="app">
+<h2>My Calculator</h2>
+<input id="display" readonly>
+<div class="grid">
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('/')">÷</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('*')">×</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('-')">−</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="add('+')">+</button>
+<button onclick="clearDisplay()" style="grid-column:span 4">CLEAR</button>
+</div>
+</div>
+<script>
+function add(v){
+document.getElementById('display').value+=v;
+}
+function clearDisplay(){
+document.getElementById('display').value='';
+}
+function calculate(){
+let d=document.getElementById('display');
+try{
+if(!/^[0-9+*/.() -]+$/.test(d.value))throw Error();
+d.value=Function('"use strict";return ('+d.value+')')();
+}catch(e){
+d.value='Error';
+}
+}
+<\/script>
+</body>
+</html>`;
+
+} else if(p.includes("note")) {
+
+html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:Arial;background:#ede9fe;padding:20px}
+.app{max-width:450px;margin:auto;background:white;padding:20px;border-radius:15px}
+textarea{width:100%;height:280px;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
+button{background:#7c3aed;color:white;padding:13px;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>📝 My Notes</h1>
+<textarea id="note" placeholder="Write your notes here..."></textarea>
+<br><br>
+<button onclick="save()">SAVE NOTE</button>
+<p id="msg"></p>
+</div>
+<script>
+let note=document.getElementById('note');
+note.value=localStorage.getItem('myNote')||'';
+function save(){
+localStorage.setItem('myNote',note.value);
+document.getElementById('msg').textContent='Note saved successfully!';
+}
+<\/script>
+</body>
+</html>`;
+
+} else {
+
+let title = prompt.replace(/[<>&"']/g,"").substring(0,70);
+
+html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:Arial;background:#ede9fe;padding:20px}
+.app{max-width:500px;margin:40px auto;background:white;padding:25px;border-radius:18px;text-align:center}
+h1{color:#7c3aed}
+button{padding:13px 20px;background:#7c3aed;color:white;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>${title}</h1>
+<p>Welcome to your new application.</p>
+<p>This is your starter project. You can edit the code to add more features.</p>
+<button onclick="alert('Your application is working!')">Get Started</button>
+</div>
+</body>
+</html>`;
+
+}
+
+document.getElementById("code").value=html;
+
+document.getElementById("preview").srcdoc=html;
+
+document.getElementById("status").innerText =
+"✅ Application generated successfully!";
+
+}
+
+function updatePreview() {
+
+let code=document.getElementById("code").value;
+
+if(!code.trim()) {
+alert("Generate an application first.");
+return;
+}
+
+document.getElementById("preview").srcdoc=code;
+
+document.getElementById("status").innerText =
+"Preview updated!";
+
+}
+
+function copyCode() {
+
+let code=document.getElementById("code");
+
+if(!code.value) {
+alert("Generate an application first.");
+return;
+}
+
+if(navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(code.value)
+.then(()=>alert("Code copied successfully!"))
+.catch(()=>fallbackCopy(code));
+} else {
+fallbackCopy(code);
+}
+
+}
+
+function fallbackCopy(field) {
+field.select();
+document.execCommand("copy");
+alert("Code copied!");
+}
+
+function downloadApp() {
+
+let code=document.getElementById("code").value;
+
+if(!code) {
+alert("Generate an application first.");
+return;
+}
+
+let blob=new Blob([code],{type:"text/html"});
+let url=URL.createObjectURL(blob);
+
+let a=document.createElement("a");
+a.href=url;
+a.download="dlove-generated-app.html";
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
 </script>
+
 </body>
   </html>
