@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Generator - D.LOVE</title>
+<style>
+body{font-family:Arial;margin:0;background:#0a0a1a;color:white;text-align:center}
+header{padding:30px;background:linear-gradient(135deg,#ec4899,#f59e0b)}
+a{color:#f59e0b;text-decoration:none;font-weight:bold}
+input{width:90%;padding:15px;border-radius:10px;border:none;font-size:16px}
+button{background:#db2777;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:16px;margin:10px;width:95%}
+#gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px}
+.art{font-size:80px;background:white;border-radius:15px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">← Back to Studio</a>
+<h1>🎨 AI IMAGE GENERATOR</h1>
+<p>Describe an image, AI will create art for you!</p>
+</header>
+<br>
+<input id="prompt" placeholder="e.g. cat, lion, house, car, flower...">
+<br>
+<button onclick="gen()">✨ GENERATE IMAGE</button>
+<div id="gallery"></div>
+<p id="msg"></p>
+<script>
+function gen(){
+  let t=document.getElementById('prompt').value.toLowerCase();
+  let g=document.getElementById('gallery');
+  if(!t){document.getElementById('msg').innerText='Please type what image you want first!';return;}
+  let emoji='🌟';
+  if(t.includes('cat')) emoji='🐱';
+  if(t.includes('dog')) emoji='🐶';
+  if(t.includes('lion')) emoji='🦁';
+  if(t.includes('house')) emoji='🏠';
+  if(t.includes('car')) emoji='🚗';
+  if(t.includes('flower')) emoji='🌸';
+  if(t.includes('sun')) emoji='☀️';
+  if(t.includes('moon')) emoji='🌙';
+  if(t.includes('love')) emoji='❤️';
+  if(t.includes('nigeria')) emoji='🇳🇬';
+  if(t.includes('food')) emoji='🍔';
+  g.innerHTML='<div class="art">'+emoji+'</div><div class="art">'+emoji+'✨</div><div class="art">🎨'+emoji+'</div><div class="art">'+emoji+'💜</div>';
+  document.getElementById('msg').innerText='✨ AI created 4 images for: '+document.getElementById('prompt').value+' (Full AI image coming in V2 with free AI API!)';
+}
+</script>
+</body>
+</html>
